@@ -1,0 +1,11 @@
+# Local override for RabbitMQ 4.4 compatibility with ReportPortal 6.0.0 service-api
+services:
+  rabbitmq:
+    configs:
+      - source: rabbitmq_conf
+        target: /etc/rabbitmq/conf.d/20-reportportal.conf
+
+configs:
+  rabbitmq_conf:
+    content: |
+      deprecated_features.permit.queue_master_locator = true
